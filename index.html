@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button Smasher Media</title>
+<meta name="description" content="Gaming news, smashed daily. Button Smasher Daily on TikTok, YouTube and Instagram, plus Button Smasher Mag every Monday.">
+<meta property="og:title" content="Button Smasher Media">
+<meta property="og:description" content="Gaming news, smashed daily. Plus Button Smasher Mag every Monday.">
+<meta property="og:image" content="https://buttonsmashermedia.com/assets/og.png">
+<meta property="og:url" content="https://buttonsmashermedia.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A0B2E">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Bungee; src: url(fonts/bungee-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; font-weight: 400; src: url(fonts/archivo-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; font-weight: 700; src: url(fonts/archivo-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; font-weight: 900; font-style: italic; src: url(fonts/archivo-latin-900-italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Mono"; font-weight: 400; src: url(fonts/space-mono-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Mono"; font-weight: 700; src: url(fonts/space-mono-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #0A0A0F; --pink: #FF2E88; --pink-deep: #C4115F; --volt: #FFE600; --cyan: #00C2FF;
+  --paper: #F7F3EA; --night: #1A0B2E; --night-deep: #0E0619;
+  --display: Bungee, Impact, "Arial Black", sans-serif;
+  --text: Archivo, Arial, Helvetica, sans-serif;
+  --mono: "Space Mono", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0; color: var(--paper); font-family: var(--text); line-height: 1.45;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(255,46,136,.38), transparent 55%),
+    radial-gradient(rgba(0,194,255,.16) 1.2px, transparent 1.6px);
+  background-size: 100% 760px, 14px 14px;
+  background-repeat: no-repeat, repeat;
+  min-height: 100vh;
+}
+a { color: inherit; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 28px 18px 40px; }
+
+/* header */
+.brand { text-align: center; }
+.brand img { width: min(300px, 70%); height: auto; display: block; margin: 0 auto; }
+.brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tag {
+  display: inline-block; margin: 14px 0 0; padding: 6px 12px; transform: rotate(-2deg);
+  background: var(--volt); color: var(--ink); box-shadow: 4px 4px 0 var(--cyan);
+  font: italic 900 17px/1.1 var(--text); letter-spacing: .02em; text-transform: uppercase;
+}
+.sub { margin: 16px auto 0; max-width: 40ch; font-size: 15.5px; color: #E9E2F2; }
+
+/* section labels */
+.label {
+  margin: 30px 0 12px; display: flex; align-items: center; gap: 10px;
+  font: 700 12px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--volt);
+}
+.label::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--volt) 0 6px, transparent 6px 12px); opacity: .6; }
+
+/* link slabs */
+.links { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.slab {
+  display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px;
+  min-height: 72px; padding: 10px 16px 10px 10px; text-decoration: none;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--sh, var(--pink));
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.slab:hover, .slab:focus-visible { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--sh, var(--pink)); }
+.slab:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--sh, var(--pink)); }
+.slab:focus-visible, .btn:focus-visible, input:focus-visible, .foot a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+.slab .ic { width: 52px; height: 52px; display: grid; place-items: center; background: var(--ink); color: var(--bg, var(--pink)); }
+.slab .ic svg { width: 28px; height: 28px; fill: currentColor; }
+.slab b { display: block; font: 400 19px/1.1 var(--display); letter-spacing: .01em; }
+.slab span.d { display: block; margin-top: 3px; font: 400 12.5px/1.25 var(--mono); color: #3a3442; }
+.slab .go { font: 400 20px/1 var(--display); }
+.s-tt { --sh: var(--pink); --bg: var(--pink); }
+.s-yt { --sh: var(--volt); --bg: var(--volt); }
+.s-ig { --sh: var(--cyan); --bg: var(--cyan); }
+
+/* mag card */
+.mag {
+  display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px;
+  background: var(--paper); color: var(--ink); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--pink);
+}
+.mag .cover { display: block; transform: rotate(-2.5deg); box-shadow: 4px 4px 0 var(--ink); border: 2px solid var(--ink); align-self: start; }
+.mag .cover img { display: block; width: 100%; height: auto; }
+.mag .kicker { font: 700 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pink-deep); }
+.mag h2 { margin: 6px 0 4px; font: 400 23px/1.05 var(--display); }
+.mag p { margin: 0 0 10px; font-size: 14px; color: #2b2633; }
+.mag .latest { font: 400 12.5px/1.3 var(--mono); margin-bottom: 10px; }
+.mag .latest a { font-weight: 700; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+input[type=email] {
+  min-width: 0; height: 46px; padding: 0 12px; font: 400 15px var(--text); color: var(--ink);
+  background: #fff; border: 3px solid var(--ink); border-radius: 0;
+}
+.btn {
+  height: 46px; padding: 0 16px; cursor: pointer; border: 3px solid var(--ink); border-radius: 0;
+  background: var(--pink); color: var(--ink); font: italic 900 15px/1 var(--text); letter-spacing: .03em; text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.fine { margin: 12px 0 0; font: 400 11px/1.35 var(--mono); color: #4a4452; }
+
+/* footer links */
+.foot { margin-top: 34px; padding-top: 18px; border-top: 2px solid rgba(247,243,234,.25); }
+.foot ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+.foot li { min-width: 0; }
+.foot a { overflow-wrap: anywhere; display: block; padding: 9px 0; font: 400 13px/1.3 var(--mono); text-decoration: none; }
+.foot a b { display: block; font-weight: 700; color: var(--volt); letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; }
+.foot a:hover span { text-decoration: underline; }
+.legal { margin: 20px 0 0; text-align: center; font: 400 11px/1.5 var(--mono); color: #B9AFCB; }
+
+@media (max-width: 420px) {
+  .mag { grid-template-columns: 104px 1fr; gap: 12px; }
+  .mag h2 { font-size: 19px; }
+  form { grid-template-columns: 1fr; }
+  .foot ul { grid-template-columns: 1fr; }
+  .slab b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .slab, .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <h1>Button Smasher Media</h1>
+    <img src="assets/lockup.png" width="783" height="900" alt="Button Smasher Media">
+    <div class="tag">Gaming news, smashed daily</div>
+    <p class="sub">Roblox, PC and console news in about a minute, from a newsroom that is barely holding it together. The facts are straight. The staff is not.</p>
+  </header>
+
+  <div class="label">Watch the Daily</div>
+  <ul class="links">
+    <li><a class="slab s-tt" href="https://www.tiktok.com/@buttonsmashermedia" rel="me noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-3.3-3.3c.3 0 .6 0 .9.1V7.9a6.4 6.4 0 1 0 5.5 6.3V8.9a7 7 0 0 0 3.9 1.2V7a3.9 3.9 0 0 1-3.9-4H14z"/></svg></span>
+      <span><b>TikTok</b><span class="d">@buttonsmashermedia</span></span><span class="go">&rarr;</span></a></li>
+    <li><a class="slab s-yt" href="https://www.youtube.com/@ButtonSmasherMedia" rel="me noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></span>
+      <span><b>YouTube</b><span class="d">@ButtonSmasherMedia</span></span><span class="go">&rarr;</span></a></li>
+    <li><a class="slab s-ig" href="https://www.instagram.com/buttonsmashermedia" rel="me noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 2A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5h-9zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.7-3.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></span>
+      <span><b>Instagram</b><span class="d">@buttonsmashermedia</span></span><span class="go">&rarr;</span></a></li>
+  </ul>
+
+  <div class="label">Read the Mag</div>
+  <section class="mag" aria-label="Button Smasher Mag">
+    <a class="cover" id="mag-cover-link" href="https://mag.buttonsmashermedia.com/latest/"><img id="mag-cover" src="assets/mag_cover.jpg" width="720" height="932" alt="Cover of the latest Button Smasher Mag"></a>
+    <div>
+      <div class="kicker">Free, every Monday</div>
+      <h2>Button Smasher Mag</h2>
+      <p>The week in games in one sitting: the big stories, the numbers, and a dev corner at the back. Every claim sourced.</p>
+      <div class="latest" id="mag-latest">Latest: <a href="https://mag.buttonsmashermedia.com/latest/">read the current issue</a></div>
+      <form action="https://app.kit.com/forms/10332918/subscriptions" method="post">
+        <label for="em" style="position:absolute;left:-9999px">Email address</label>
+        <input id="em" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn" type="submit">Get the Mag</button>
+      </form>
+      <p class="fine">One email a week. Unsubscribe any time.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="mailto:support@buttonsmasher.media"><b>Support</b><span>support@buttonsmasher.media</span></a></li>
+      <li><a href="mailto:hello@buttonsmasher.media"><b>Press and business</b><span>hello@buttonsmasher.media</span></a></li>
+      <li><a href="https://mag.buttonsmashermedia.com/"><b>Mag archive</b><span>Every issue, web and PDF</span></a></li>
+      <li><a href="mailto:mag@buttonsmasher.media?subject=Correction"><b>Corrections</b><span>Spot an error? Tell us</span></a></li>
+    </ul>
+    <p class="legal">&copy; 2027 Button Smasher Media. Game names, logos and art belong to their owners.</p>
+  </footer>
+</main>
+<script>
+// Show the newest issue's headline and cover when the Mag site publishes latest.json.
+fetch("https://mag.buttonsmashermedia.com/latest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+  if (!m || !m.url) return;
+  var a = document.createElement("a"); a.href = m.url; a.textContent = m.headline || "read the current issue";
+  var box = document.getElementById("mag-latest"); box.textContent = "Issue " + String(m.issue_no).padStart(3, "0") + ": "; box.appendChild(a);
+  document.getElementById("mag-cover-link").href = m.url;
+  if (m.cover) document.getElementById("mag-cover").src = m.cover;
+}).catch(function () {});
+</script>
+</body>
+</html>
