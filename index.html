@@ -56,9 +56,17 @@ a { color: inherit; }
 .smash svg { display: block; width: 100%; height: auto; overflow: visible; }
 .smash:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 .smash .burst { transform-origin: 100px 100px; transition: transform .28s cubic-bezier(.2, 1.9, .4, 1); }
-.smash .cap { transition: transform .16s cubic-bezier(.2, 2.2, .4, 1); }
+/* The press: the housing stays put, the side wall shortens from its base, and the top face sinks into it. */
+.smash .wall { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .2s cubic-bezier(.2, 2.4, .4, 1); }
+.smash .top { transition: transform .2s cubic-bezier(.2, 2.4, .4, 1); }
+.smash .face { transition: fill .12s; }
+.smash .shine, .smash .well { transition: fill-opacity .12s, transform .2s; transform-box: fill-box; transform-origin: 50% 50%; }
 .smash:hover .burst { transform: scale(1.03) rotate(-2deg); }
-.smash.down .cap { transform: translateY(17px); transition-duration: .04s; }
+.smash.down .wall { transform: scaleY(.18); transition-duration: .04s; }
+.smash.down .top { transform: translateY(18px); transition-duration: .04s; }
+.smash.down .face { fill: #E0206F; }
+.smash.down .shine { fill-opacity: .3; transform: scale(.8, .7); }
+.smash.down .well { fill-opacity: .45; }
 .smash.down .burst { transform: scale(1.16) rotate(7deg); transition-duration: .05s; }
 .pop { position: absolute; inset: 0; pointer-events: none; }
 .pop i { position: absolute; left: 50%; top: 50%; display: block; will-change: transform, opacity; }
@@ -150,7 +158,7 @@ a { color: inherit; }
   .foot ul { grid-template-columns: 1fr; }
   .slab b { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .slab, .btn, .smash .burst, .smash .cap { transition: none; } .wrap.shake { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .slab, .btn, .smash .burst, .smash .wall, .smash .top { transition: none; } .wrap.shake { animation: none; } }
 </style>
 </head>
 <body>
@@ -165,10 +173,16 @@ a { color: inherit; }
             <ellipse cx="100" cy="132" rx="94" ry="54" fill="#0A0A0F"/>
             <ellipse cx="100" cy="120" rx="88" ry="50" fill="#F7F3EA" stroke="#0A0A0F" stroke-width="6"/>
             <ellipse cx="100" cy="112" rx="70" ry="36" fill="#0A0A0F" fill-opacity=".25"/>
-            <g class="cap">
-              <path d="M32 106 L32 84 A68 38 0 0 1 168 84 L168 106 A68 38 0 0 1 32 106 Z" fill="#C4115F" stroke="#0A0A0F" stroke-width="6"/>
-              <ellipse cx="100" cy="84" rx="68" ry="38" fill="#FF2E88" stroke="#0A0A0F" stroke-width="6"/>
-              <ellipse cx="78" cy="74" rx="24" ry="10" fill="#FFFFFF" fill-opacity=".7"/>
+            <ellipse class="well" cx="100" cy="112" rx="70" ry="36" fill="#0A0A0F" fill-opacity="0"/>
+            <ellipse cx="100" cy="106" rx="68" ry="38" fill="#C4115F" stroke="#0A0A0F" stroke-width="6"/>
+            <g class="wall">
+              <rect x="32" y="84" width="136" height="22" fill="#C4115F"/>
+              <line x1="32" y1="84" x2="32" y2="106" stroke="#0A0A0F" stroke-width="6"/>
+              <line x1="168" y1="84" x2="168" y2="106" stroke="#0A0A0F" stroke-width="6"/>
+            </g>
+            <g class="top">
+              <ellipse class="face" cx="100" cy="84" rx="68" ry="38" fill="#FF2E88" stroke="#0A0A0F" stroke-width="6"/>
+              <ellipse class="shine" cx="78" cy="74" rx="24" ry="10" fill="#FFFFFF" fill-opacity=".7"/>
             </g>
           </g>
         </svg>
