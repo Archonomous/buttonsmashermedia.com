@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#1A0B2E">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/wordmark.png" as="image">
 <link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: Bungee; src: url(fonts/bungee-latin-400-normal.woff2) format("woff2"); font-display: swap; }
@@ -46,8 +47,25 @@ a { color: inherit; }
 
 /* header */
 .brand { text-align: center; }
-.brand img { width: min(300px, 70%); height: auto; display: block; margin: 0 auto; }
 .brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stage { position: relative; width: min(230px, 58%); margin: 0 auto; }
+.smash { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.smash svg { display: block; width: 100%; height: auto; overflow: visible; }
+.smash:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.smash .burst { transform-origin: 100px 100px; transition: transform .28s cubic-bezier(.2, 1.9, .4, 1); }
+.smash .cap { transition: transform .16s cubic-bezier(.2, 2.2, .4, 1); }
+.smash:hover .burst { transform: scale(1.03) rotate(-2deg); }
+.smash.down .cap { transform: translateY(17px); transition-duration: .04s; }
+.smash.down .burst { transform: scale(1.16) rotate(7deg); transition-duration: .05s; }
+.pop { position: absolute; inset: 0; pointer-events: none; }
+.pop i { position: absolute; left: 50%; top: 50%; display: block; will-change: transform, opacity; }
+.pop .ring { width: 60%; height: 60%; margin: -30% 0 0 -30%; border: 6px solid var(--paper); border-radius: 50%; }
+.pop .word { font: 400 26px/1 var(--display); color: var(--volt); white-space: nowrap; text-shadow: 3px 3px 0 var(--ink), -2px 0 0 var(--pink), 2px 0 0 var(--cyan); font-style: normal; }
+.wordmark { display: block; width: min(290px, 70%); height: auto; margin: -14px auto 0; position: relative; pointer-events: none; }
+.score { min-height: 18px; margin: 8px 0 0; font: 700 12px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+@keyframes shake { 10% { transform: translate(-5px, 3px) rotate(-.4deg); } 30% { transform: translate(5px, -3px) rotate(.4deg); } 50% { transform: translate(-4px, -2px); } 70% { transform: translate(3px, 2px); } 90% { transform: translate(-1px, 1px); } }
+.wrap.shake { animation: shake .26s linear; }
 .tag {
   display: inline-block; margin: 14px 0 0; padding: 6px 12px; transform: rotate(-2deg);
   background: var(--volt); color: var(--ink); box-shadow: 4px 4px 0 var(--cyan);
@@ -95,18 +113,23 @@ a { color: inherit; }
 .mag p { margin: 0 0 10px; font-size: 14px; color: #2b2633; }
 .mag .latest { font: 400 12.5px/1.3 var(--mono); margin-bottom: 10px; }
 .mag .latest a { font-weight: 700; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-input[type=email] {
-  min-width: 0; height: 46px; padding: 0 12px; font: 400 15px var(--text); color: var(--ink);
-  background: #fff; border: 3px solid var(--ink); border-radius: 0;
+.vh, .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.signup { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin: 2px 0 0; }
+.signup input[type=email] {
+  display: block; width: 100%; min-width: 0; height: 52px; padding: 0 14px; margin: 0;
+  font: 400 17px var(--text); color: var(--ink); background: #fff;
+  border: 3px solid var(--ink); border-radius: 0; -webkit-appearance: none; appearance: none;
 }
 .btn {
-  height: 46px; padding: 0 16px; cursor: pointer; border: 3px solid var(--ink); border-radius: 0;
-  background: var(--pink); color: var(--ink); font: italic 900 15px/1 var(--text); letter-spacing: .03em; text-transform: uppercase;
-  box-shadow: 3px 3px 0 var(--ink);
+  height: 52px; padding: 0 18px; cursor: pointer; border: 3px solid var(--ink); border-radius: 0; -webkit-appearance: none; appearance: none;
+  background: var(--pink); color: var(--ink); font: italic 900 17px/1 var(--text); letter-spacing: .03em; text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--ink); white-space: nowrap;
 }
-.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-.fine { margin: 12px 0 0; font: 400 11px/1.35 var(--mono); color: #4a4452; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn[disabled] { opacity: .6; cursor: default; }
+.fine { grid-column: 1 / -1; margin: 4px 0 0; font: 400 12px/1.4 var(--mono); color: #4a4452; }
+.fine.ok { color: var(--ink); font-weight: 700; font-size: 14px; background: var(--volt); padding: 8px 10px; box-shadow: 3px 3px 0 var(--cyan); }
+.fine.err { color: #fff; background: var(--pink-deep); padding: 8px 10px; }
 
 /* footer links */
 .foot { margin-top: 34px; padding-top: 18px; border-top: 2px solid rgba(247,243,234,.25); }
@@ -120,18 +143,38 @@ input[type=email] {
 @media (max-width: 420px) {
   .mag { grid-template-columns: 104px 1fr; gap: 12px; }
   .mag h2 { font-size: 19px; }
-  form { grid-template-columns: 1fr; }
+  .signup { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: 100%; }
   .foot ul { grid-template-columns: 1fr; }
   .slab b { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .slab, .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .slab, .btn, .smash .burst, .smash .cap { transition: none; } .wrap.shake { animation: none; } }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="brand">
     <h1>Button Smasher Media</h1>
-    <img src="assets/lockup.png" width="783" height="900" alt="Button Smasher Media">
+    <div class="stage" id="stage">
+      <button class="smash" id="smash" type="button" aria-label="Smash the button">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g class="burst"><polygon points="100,4 116,52 160,22 146,72 196,72 156,104 192,140 140,138 148,190 108,156 78,196 70,146 20,170 44,124 4,100 46,80 20,32 72,50" fill="#FFE600" stroke="#0A0A0F" stroke-width="5" stroke-linejoin="round"/></g>
+          <g transform="translate(30 32) scale(.7)">
+            <ellipse cx="100" cy="132" rx="94" ry="54" fill="#0A0A0F"/>
+            <ellipse cx="100" cy="120" rx="88" ry="50" fill="#F7F3EA" stroke="#0A0A0F" stroke-width="6"/>
+            <ellipse cx="100" cy="112" rx="70" ry="36" fill="#0A0A0F" fill-opacity=".25"/>
+            <g class="cap">
+              <path d="M32 106 L32 84 A68 38 0 0 1 168 84 L168 106 A68 38 0 0 1 32 106 Z" fill="#C4115F" stroke="#0A0A0F" stroke-width="6"/>
+              <ellipse cx="100" cy="84" rx="68" ry="38" fill="#FF2E88" stroke="#0A0A0F" stroke-width="6"/>
+              <ellipse cx="78" cy="74" rx="24" ry="10" fill="#FFFFFF" fill-opacity=".7"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+      <div class="pop" id="pop" aria-hidden="true"></div>
+    </div>
+    <img class="wordmark" src="assets/wordmark.png" width="760" height="431" alt="Button Smasher Media">
+    <div class="score" id="score" aria-live="polite"></div>
     <div class="tag">Gaming news, smashed daily</div>
     <p class="sub">Roblox, PC and console news in about a minute, from a newsroom that is barely holding it together. The facts are straight. The staff is not.</p>
   </header>
@@ -157,13 +200,15 @@ input[type=email] {
       <h2>Button Smasher Mag</h2>
       <p>The week in games in one sitting: the big stories, the numbers, and a dev corner at the back. Every claim sourced.</p>
       <div class="latest" id="mag-latest">Latest: <a href="https://mag.buttonsmashermedia.com/latest/">read the current issue</a></div>
-      <form action="https://app.kit.com/forms/10332918/subscriptions" method="post">
-        <label for="em" style="position:absolute;left:-9999px">Email address</label>
-        <input id="em" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
-        <button class="btn" type="submit">Get the Mag</button>
-      </form>
-      <p class="fine">One email a week. Unsubscribe any time.</p>
     </div>
+    <form class="signup" id="signup" method="post" novalidate>
+      <label for="em" class="vh">Email address</label>
+      <input id="em" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit">Get the Mag</button>
+      <p class="fine" id="signup-note">One email a week. Unsubscribe any time.</p>
+    </form>
+    <noscript><p class="fine" style="grid-column:1/-1">Signing up needs JavaScript. Or email mag@buttonsmasher.media and we will add you.</p></noscript>
   </section>
 
   <footer class="foot">
@@ -176,6 +221,99 @@ input[type=email] {
     <p class="legal">&copy; 2027 Button Smasher Media. Game names, logos and art belong to their owners.</p>
   </footer>
 </main>
+<script>
+// ---- Smash the button -------------------------------------------------------
+(function () {
+  var btn = document.getElementById("smash"), pop = document.getElementById("pop"), score = document.getElementById("score"),
+      wrap = document.querySelector(".wrap");
+  if (!btn || !pop.animate) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#FF2E88", "#FFE600", "#00C2FF", "#F7F3EA"];
+  var WORDS = ["SMASH!", "BAM!", "POW!", "WHAM!", "KRAK!", "BONK!"];
+  var MILESTONES = { 10: "Warming up", 25: "Easy on the hardware", 50: "Legal has been notified", 100: "You are the button smasher",
+                     250: "Randy wants a word", 500: "The button has filed a complaint", 1000: "OK. You win. Go outside" };
+  var total = 0, combo = 0, last = 0, audio = null;
+  try { total = parseInt(localStorage.getItem("bsm_smashes") || "0", 10) || 0; } catch (e) {}
+  function show(extra) { score.textContent = total ? "Smashes: " + total + (extra ? " ★ " + extra : "") : ""; }
+  show();
+
+  function thump() {                       // short arcade thump, made in the browser, no audio files
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(190 + Math.min(combo, 12) * 22, t); o.frequency.exponentialRampToValueAtTime(55, t + .12);
+      g.gain.setValueAtTime(.07, t); g.gain.exponentialRampToValueAtTime(.0001, t + .14);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .15);
+    } catch (e) {}
+  }
+  function bit(i, n) {
+    var el = document.createElement("i"), size = 8 + Math.random() * 12, ang = (i / n) * Math.PI * 2 + Math.random() * .5,
+        dist = 90 + Math.random() * 90, star = Math.random() < .35;
+    el.style.cssText = "width:" + size + "px;height:" + size + "px;margin:" + (-size / 2) + "px 0 0 " + (-size / 2) + "px;background:" +
+      COLORS[i % COLORS.length] + ";border:2px solid #0A0A0F;" + (star ? "clip-path:polygon(50% 0,63% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,37% 36%);border:0;" : "");
+    pop.appendChild(el);
+    var x = Math.cos(ang) * dist, y = Math.sin(ang) * dist;
+    el.animate([{ transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 },
+                { transform: "translate(" + x + "px," + (y - 30) + "px) rotate(" + (Math.random() * 540 - 270) + "deg) scale(1)", opacity: 1, offset: .6 },
+                { transform: "translate(" + x * 1.15 + "px," + (y + 70) + "px) rotate(" + (Math.random() * 720 - 360) + "deg) scale(.4)", opacity: 0 }],
+               { duration: 620 + Math.random() * 260, easing: "cubic-bezier(.15,.7,.3,1)" }).onfinish = function () { el.remove(); };
+  }
+  function smash() {
+    var now = Date.now(); combo = now - last < 700 ? combo + 1 : 1; last = now; total++;
+    try { localStorage.setItem("bsm_smashes", total); } catch (e) {}
+    show(MILESTONES[total] || (combo >= 5 ? "Combo x" + combo : ""));
+    thump(); if (navigator.vibrate) navigator.vibrate(12);
+    if (calm) return;
+    wrap.classList.remove("shake"); void wrap.offsetWidth; wrap.classList.add("shake");
+    var ring = document.createElement("i"); ring.className = "ring"; pop.appendChild(ring);
+    ring.animate([{ transform: "scale(.5)", opacity: .9 }, { transform: "scale(2.3)", opacity: 0 }], { duration: 380, easing: "ease-out" }).onfinish = function () { ring.remove(); };
+    var n = Math.min(8 + combo * 2, 22); for (var i = 0; i < n; i++) bit(i, n);
+    if (combo === 1 || combo % 3 === 0 || MILESTONES[total]) {
+      var w = document.createElement("i"); w.className = "word"; w.textContent = WORDS[Math.floor(Math.random() * WORDS.length)];
+      pop.appendChild(w); var dx = (Math.random() * 120 - 60), rot = (Math.random() * 24 - 12);
+      w.animate([{ transform: "translate(-50%,-50%) scale(.3) rotate(0)", opacity: 0 },
+                 { transform: "translate(calc(-50% + " + dx + "px),-170%) scale(1.15) rotate(" + rot + "deg)", opacity: 1, offset: .35 },
+                 { transform: "translate(calc(-50% + " + dx + "px),-230%) scale(1) rotate(" + rot + "deg)", opacity: 0 }],
+                { duration: 720, easing: "ease-out" }).onfinish = function () { w.remove(); };
+    }
+  }
+  function down(e) { if (e.type === "keydown" && (e.repeat || (e.key !== " " && e.key !== "Enter"))) return; if (e.type === "keydown") e.preventDefault(); btn.classList.add("down"); smash(); }
+  function up() { btn.classList.remove("down"); }
+  btn.addEventListener("pointerdown", down); btn.addEventListener("keydown", down);
+  ["pointerup", "pointerleave", "pointercancel", "keyup", "blur"].forEach(function (t) { btn.addEventListener(t, up); });
+  btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+})();
+
+// ---- Mag signup ---------------------------------------------------------------
+// Bot guard: the form has no address in the HTML, a hidden trap field, a minimum time on page, and needs a real
+// pointer or key event. Anything that trips it gets a fake success and is never sent.
+(function () {
+  var form = document.getElementById("signup"); if (!form) return;
+  var note = document.getElementById("signup-note"), btn = form.querySelector("button"), em = form.querySelector("input[type=email]");
+  var born = Date.now(), human = false;
+  ["pointerdown", "keydown", "touchstart"].forEach(function (t) { window.addEventListener(t, function () { human = true; }, { once: true, passive: true }); });
+  var target = ["https://app", "kit", "com/forms/"].join(".") + "10332918" + "/subscriptions";
+  function say(cls, text) { note.className = "fine " + cls; note.textContent = text; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = em.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) { say("err", "That email does not look right. Check it and try again."); em.focus(); return; }
+    var trapped = form.website.value !== "" || !human || Date.now() - born < 2500;
+    btn.disabled = true; btn.textContent = "Sending";
+    if (trapped) { setTimeout(function () { say("ok", "You're in. See you Monday."); btn.textContent = "Done"; }, 600); return; }
+    var body = new URLSearchParams(); body.append("email_address", v);
+    fetch(target, { method: "POST", headers: { Accept: "application/json" }, body: body })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || x.j.status === "failed") throw new Error("failed");
+        if (x.j.status === "quarantined" && x.j.url) { window.location.href = x.j.url; return; }   // Kit's own spam check page
+        say("ok", "You're in. See you Monday.");
+        btn.textContent = "Done"; em.value = "";
+      })
+      .catch(function () { say("err", "That did not go through. Try again, or email mag@buttonsmasher.media."); btn.disabled = false; btn.textContent = "Get the Mag"; });
+  });
+})();
+</script>
 <script>
 // Show the newest issue's headline and cover when the Mag site publishes latest.json.
 fetch("https://mag.buttonsmashermedia.com/latest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
